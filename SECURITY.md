@@ -1,76 +1,76 @@
 # Security Policy
 
-Keamanan repo ini penting karena proyek mencakup frontend publik, CMS, token API, dan potensi data editorial. Jika Anda menemukan celah keamanan, mohon laporkan secara privat dan jangan membuka issue publik.
+Security matters in this repository because the project includes a public frontend, a CMS, API tokens, and potentially editorial data. If you discover a security issue, please report it privately and do not open a public issue.
 
-## Versi yang Didukung
+## Supported Versions
 
-Fokus perbaikan keamanan berada pada:
+Security fixes are primarily targeted at:
 
-- branch `main` atau branch default aktif,
-- release terbaru yang sedang dipakai maintainer,
-- dan konfigurasi yang terdokumentasi di repo ini.
+- the active default branch such as `main`,
+- the latest version currently maintained by the project,
+- and the documented configuration in this repository.
 
-Branch eksperimen atau fork lama mungkin tidak menerima patch keamanan.
+Experimental branches or outdated forks may not receive security patches.
 
-## Cara Melaporkan Kerentanan
+## How to Report a Vulnerability
 
-Kirim laporan privat ke:
+Send a private report to:
 
 - `redaksi@ketiktekno.com`
 
-Gunakan subjek:
+Suggested subject line:
 
-- `[SECURITY] Ringkasan singkat masalah`
+- `[SECURITY] Short summary of the issue`
 
-Sertakan informasi berikut bila memungkinkan:
+If possible, include:
 
-- deskripsi kerentanan,
-- langkah reproduksi,
-- dampak yang mungkin terjadi,
-- file atau area yang terdampak,
-- serta saran mitigasi bila Anda memilikinya.
+- a description of the vulnerability,
+- steps to reproduce it,
+- the likely impact,
+- the files or system areas involved,
+- and any mitigation ideas you may already have.
 
-Jika GitHub Security Advisories sudah diaktifkan untuk repo ini, maintainer dapat memilih memindahkan proses pelaporan ke sana. Sampai saat itu, email privat adalah kanal utama.
+If GitHub Security Advisories are enabled for this repository in the future, maintainers may move vulnerability handling there. Until then, private email is the primary reporting channel.
 
-## Yang Sebaiknya Tidak Dilakukan
+## What Not to Do
 
-- Jangan buka issue publik untuk celah keamanan.
-- Jangan lampirkan secret, token, password, atau dump sensitif di PR.
-- Jangan menguji eksploitasi terhadap sistem produksi tanpa izin eksplisit.
+- Do not open a public issue for a security vulnerability.
+- Do not attach secrets, tokens, passwords, or sensitive dumps to a PR.
+- Do not test exploits against production systems without explicit permission.
 
-## Target Respons
+## Response Targets
 
-Sebagai target operasional awal:
+The current operational targets are:
 
-- konfirmasi penerimaan laporan dalam 3 hari kerja,
-- triage awal dalam 14 hari,
-- pembaruan status berkala bila perbaikan membutuhkan waktu lebih lama.
+- acknowledge receipt within 3 business days,
+- complete initial triage within 14 days,
+- and provide status updates if a fix takes longer.
 
-Waktu aktual bisa berubah tergantung tingkat keparahan dan ketersediaan maintainer.
+Actual timing may vary depending on severity and maintainer availability.
 
-## Ruang Lingkup yang Perlu Perhatian
+## Areas Worth Auditing
 
-Beberapa area yang layak diaudit saat berkontribusi:
+These areas deserve extra care when reviewing or contributing:
 
-- kredensial Strapi dan file `.env`,
-- scope `STRAPI_API_TOKEN`,
-- aturan CORS dan middleware keamanan di [`cms/config/middlewares.ts`](cms/config/middlewares.ts),
-- konfigurasi database dan SSL di [`cms/config/database.ts`](cms/config/database.ts),
-- structured data atau metadata yang merujuk ke asset yang belum ada,
-- file build, cache lokal, dan artefak yang tidak seharusnya masuk git.
+- Strapi credentials and `.env` handling
+- the scope of `STRAPI_API_TOKEN`
+- CORS and security middleware in [`cms/config/middlewares.ts`](cms/config/middlewares.ts)
+- database and SSL configuration in [`cms/config/database.ts`](cms/config/database.ts)
+- structured-data or metadata references to assets that do not exist yet
+- build artifacts, local cache, and generated files that should not be committed
 
 ## Responsible Disclosure
 
-Mohon beri ruang bagi maintainer untuk:
+Please give maintainers time to:
 
-- memverifikasi laporan,
-- menyiapkan patch,
-- dan mengomunikasikan mitigasi dengan aman.
+- verify the report,
+- prepare a patch,
+- and communicate mitigation steps safely.
 
-Setelah isu diperbaiki, maintainer dapat memilih untuk mempublikasikan advisory, changelog keamanan, atau catatan rilis singkat.
+After an issue is fixed, maintainers may choose to publish an advisory, release note, or short security changelog entry.
 
-## Catatan Maintainer Sebelum Repo Dibuka ke Publik
+## Maintainer Notes Before Public Release
 
-- Pastikan GitHub private vulnerability reporting diaktifkan.
-- Pastikan `cms/.env` dan token lain tidak ikut terpublikasi.
-- Pertimbangkan penggunaan alamat email khusus keamanan agar pelaporan tidak bercampur dengan inbox editorial.
+- Enable GitHub private vulnerability reporting.
+- Make sure `cms/.env` and other secrets are never published.
+- Consider using a dedicated security email address so reports do not mix with editorial inbox traffic.

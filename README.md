@@ -1,120 +1,120 @@
 # KetikTekno
 
-KetikTekno adalah platform media teknologi berbahasa Indonesia yang dibangun sebagai stack headless: frontend publik memakai Next.js App Router, sementara pengelolaan konten berjalan di Strapi CMS. Proyek ini dirancang untuk kebutuhan editorial modern: cepat dipublikasikan, mudah dirawat, ramah SEO, dan tetap dapat berjalan walau CMS belum aktif.
+KetikTekno is an Indonesian technology media starter built as a headless publishing stack: the public-facing site runs on Next.js App Router, while content management runs on Strapi CMS. The project is designed for modern editorial workflows: fast publishing, maintainable structure, strong SEO foundations, and a graceful fallback when the CMS is unavailable.
 
-## Ringkasan
+## Overview
 
-- Frontend publik menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS 4.
-- CMS menggunakan Strapi 5 dengan model konten untuk artikel, author, category, FAQ, dan social links.
-- Data artikel diambil dari Strapi bila tersedia, lalu otomatis fallback ke dataset lokal di [`lib/data.ts`](lib/data.ts) bila CMS belum siap atau tidak dapat diakses.
-- Struktur metadata, JSON-LD, sitemap, dan robots sudah disiapkan untuk kebutuhan SEO teknikal dan AI-first discovery.
-- UI editorial mencakup homepage bergaya newsroom, halaman artikel, arsip kategori, halaman author, halaman tag, pencarian cepat, mode gelap, dan komponen newsletter.
+- The public frontend uses Next.js 16, React 19, TypeScript, and Tailwind CSS 4.
+- The CMS uses Strapi 5 with content models for articles, authors, categories, FAQ items, and social links.
+- Articles are fetched from Strapi when available, then automatically fall back to the local dataset in [`lib/data.ts`](lib/data.ts) when the CMS is not configured or cannot be reached.
+- Metadata, JSON-LD, sitemap, and robots handling are already included for technical SEO and AI-first discovery.
+- The editorial UI includes a newsroom-style homepage, article pages, category archives, author pages, tag archives, quick search, dark mode, and a newsletter component.
 
-## Fitur Utama
+## Key Features
 
-- Homepage editorial dengan breaking ticker, headline utama, top stories, daftar berita terbaru, pagination, dan section kategori prioritas.
-- Detail artikel dengan hero image, AI summary, daftar isi otomatis dari heading H2/H3, FAQ, byline author, related articles, dan structured data.
-- Arsip dinamis untuk kategori, author, dan tag.
-- Search overlay di sisi klien dengan index konten hasil normalisasi frontend.
-- Dark mode berbasis penyimpanan preferensi pengguna.
-- Integrasi SEO yang mencakup `Organization`, `NewsArticle`, `Person`, `BreadcrumbList`, dan `FAQPage` JSON-LD.
-- Sitemap dan robots route bawaan App Router.
-- ISR/revalidation untuk fetch CMS yang dapat dikontrol lewat environment variable.
+- Editorial homepage with a breaking ticker, featured story, top stories, latest news feed, pagination, and prioritized category sections.
+- Article detail pages with hero images, AI summary, auto-generated table of contents from H2/H3 headings, FAQ blocks, author byline, related articles, and structured data.
+- Dynamic archive pages for categories, authors, and tags.
+- Client-side search overlay powered by a normalized search index.
+- Dark mode based on persisted user preference.
+- SEO integration with `Organization`, `NewsArticle`, `Person`, `BreadcrumbList`, and `FAQPage` JSON-LD.
+- Built-in App Router routes for sitemap and robots.
+- ISR/revalidation for CMS fetches controlled through environment variables.
 
-## Arsitektur Singkat
+## Architecture Summary
 
-Repo ini terdiri dari dua aplikasi:
+This repository contains two applications:
 
-1. Frontend publik di root repo.
-2. CMS Strapi di folder [`cms/`](cms/).
+1. The public frontend at the repository root.
+2. The Strapi CMS in [`cms/`](cms/).
 
-Alur datanya:
+Data flow:
 
-1. Editor membuat atau mengubah konten di Strapi.
-2. Frontend Next.js mengambil data dari REST API Strapi dengan `populate` yang sudah ditentukan.
-3. Jika request CMS gagal atau `STRAPI_URL` tidak valid, frontend memakai fallback data lokal dari [`lib/data.ts`](lib/data.ts).
-4. Konten yang sudah dinormalisasi dipakai untuk render UI, metadata, sitemap, dan JSON-LD.
+1. Editors create or update content in Strapi.
+2. The Next.js frontend fetches data from the Strapi REST API using predefined `populate` rules.
+3. If the CMS request fails or `STRAPI_URL` is invalid, the frontend falls back to the local dataset in [`lib/data.ts`](lib/data.ts).
+4. Normalized content is then used to render the UI, metadata, sitemap, and JSON-LD.
 
-Dokumen arsitektur yang lebih detail tersedia di [`docs/architecture.md`](docs/architecture.md).
+For a more detailed breakdown, see [`docs/architecture.md`](docs/architecture.md).
 
 ## Tech Stack
 
-| Layer | Teknologi |
+| Layer | Technology |
 | --- | --- |
 | Frontend | Next.js 16.2.1, React 19.2.4, TypeScript 5, Tailwind CSS 4 |
 | CMS | Strapi 5.40.0, TypeScript 5 |
-| Database CMS | SQLite untuk mode lokal cepat, MySQL untuk mode production-like |
+| CMS Database | SQLite for lightweight local development, MySQL for production-like environments |
 | UI Helpers | `lucide-react`, `next-themes`, `@tailwindcss/typography` |
 | Tooling | ESLint 9, npm, package-lock |
 
-## Struktur Folder
+## Folder Structure
 
 ```text
 .
-|-- app/                    # Route App Router Next.js
-|-- components/             # Komponen layout, SEO, dan UI
+|-- app/                    # Next.js App Router routes
+|-- components/             # Layout, SEO, and UI components
 |-- lib/                    # Brand config, SEO helpers, content layer, fallback data
-|-- public/                 # Aset statis frontend
-|-- docs/                   # Dokumentasi proyek
-|-- cms/                    # Aplikasi Strapi CMS
-|   |-- config/             # Konfigurasi server, database, middleware, API
-|   |-- src/api/            # Content types article, author, category
-|   |-- src/components/     # Komponen Strapi untuk FAQ dan social links
-|   |-- public/             # Public assets CMS
+|-- public/                 # Frontend static assets
+|-- docs/                   # Project documentation
+|-- cms/                    # Strapi CMS application
+|   |-- config/             # Server, database, middleware, and API configuration
+|   |-- src/api/            # Content types for articles, authors, categories
+|   |-- src/components/     # Strapi components for FAQ and social links
+|   |-- public/             # CMS public assets
 |   `-- types/              # Generated Strapi types
-|-- package.json            # Script dan dependensi frontend
-`-- next.config.ts          # Konfigurasi Next.js
+|-- package.json            # Frontend scripts and dependencies
+`-- next.config.ts          # Next.js configuration
 ```
 
-## Halaman yang Tersedia
+## Available Routes
 
-- `/` homepage editorial
-- `/[slug]` detail artikel
-- `/category/[slug]` arsip kategori
-- `/author/[slug]` halaman profil author dan arsip artikel
-- `/tag/[slug]` arsip berdasarkan keyword/tag
-- `/about` halaman tentang brand
-- `/manifesto` manifesto editorial
-- `/contact` kontak redaksi
-- `/careers` informasi karier
-- `/privacy` placeholder kebijakan privasi
-- `/terms` placeholder syarat dan ketentuan
-- `/robots.txt` route robots
-- `/sitemap.xml` route sitemap
+- `/` editorial homepage
+- `/[slug]` article detail page
+- `/category/[slug]` category archive
+- `/author/[slug]` author profile and archive
+- `/tag/[slug]` keyword/tag archive
+- `/about` brand overview
+- `/manifesto` editorial manifesto
+- `/contact` editorial contact page
+- `/careers` careers information
+- `/privacy` privacy policy placeholder
+- `/terms` terms placeholder
+- `/robots.txt` robots route
+- `/sitemap.xml` sitemap route
 
-## Status Implementasi Saat Ini
+## Current Implementation Status
 
-Beberapa bagian proyek sudah siap untuk dikembangkan secara terbuka, tetapi masih ada beberapa area yang perlu diketahui maintainer:
+Several parts of the project are ready for open-source collaboration, but maintainers should be aware of a few unfinished areas:
 
-- Form newsletter saat ini masih berupa UI stub dan belum terhubung ke provider email apa pun.
-- Halaman `privacy` dan `terms` masih placeholder dan belum berisi dokumen legal final.
-- Structured data organisasi merujuk ke `/logo.png`, tetapi aset tersebut belum ada di folder [`public/`](public/).
-- Repo belum memiliki file lisensi. Pilih lisensi open source sebelum repository dibuka ke publik.
+- The newsletter form is currently a UI stub and is not connected to any email provider.
+- The `privacy` and `terms` pages are still placeholders and do not contain final legal content.
+- Organization structured data references `/logo.png`, but that asset does not yet exist in [`public/`](public/).
+- The repository still does not include a license file. Choose and add an open-source license before wider distribution.
 
-Checklist publikasi open source tersedia di [`docs/open-source-release-checklist.md`](docs/open-source-release-checklist.md).
+An open-source publishing checklist is available at [`docs/open-source-release-checklist.md`](docs/open-source-release-checklist.md).
 
-## Prasyarat
+## Requirements
 
-- Node.js 20.x atau lebih baru
-- npm 10.x atau lebih baru
-- MySQL hanya diperlukan bila Anda ingin menjalankan Strapi dengan konfigurasi yang menyerupai production
+- Node.js 20.x or newer
+- npm 10.x or newer
+- MySQL is only needed if you want to run Strapi in a production-like setup
 
 ## Quick Start
 
-### 1. Install dependensi
+### 1. Install dependencies
 
 ```bash
 npm install
 cd cms && npm install
 ```
 
-### 2. Siapkan environment frontend
+### 2. Set up frontend environment variables
 
 ```bash
 cp .env.example .env
 ```
 
-Default environment frontend:
+Default frontend environment:
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://ketiktekno.com
@@ -123,115 +123,115 @@ STRAPI_API_TOKEN=
 CMS_REVALIDATE_SECONDS=300
 ```
 
-### 3. Jalankan frontend saja
+### 3. Run the frontend only
 
-Mode ini cocok untuk contributor yang ingin mengerjakan UI, routing, atau dokumentasi tanpa harus menyalakan CMS. Bila Strapi tidak aktif, frontend akan memakai fallback data lokal.
+This mode is ideal for contributors working on UI, routing, or documentation without starting the CMS. If Strapi is not running, the frontend will automatically use the local fallback dataset.
 
 ```bash
 npm run dev
 ```
 
-Frontend akan tersedia di `http://localhost:3000`.
+The frontend will be available at `http://localhost:3000`.
 
-### 4. Jalankan full stack
+### 4. Run the full stack
 
-Di terminal pertama:
+In the first terminal:
 
 ```bash
 cd cms
 npm run develop
 ```
 
-Di terminal kedua:
+In the second terminal:
 
 ```bash
 npm run dev
 ```
 
-Strapi akan tersedia di `http://localhost:1337`, dan frontend di `http://localhost:3000`.
+Strapi will be available at `http://localhost:1337`, and the frontend at `http://localhost:3000`.
 
-Panduan local development yang lebih rinci tersedia di [`docs/local-development.md`](docs/local-development.md).
+For a more detailed setup guide, see [`docs/local-development.md`](docs/local-development.md).
 
-## Konfigurasi Environment
-
-### Frontend
-
-| Variable | Wajib | Deskripsi |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Ya | URL kanonik website publik. Dipakai untuk metadata, sitemap, dan structured data. |
-| `STRAPI_URL` | Disarankan | Base URL Strapi untuk server-side fetch. |
-| `NEXT_PUBLIC_STRAPI_URL` | Opsional | Alternatif publik untuk host asset Strapi. |
-| `STRAPI_API_TOKEN` | Opsional | Token read-only Strapi bila endpoint tidak dibuka untuk publik. |
-| `CMS_REVALIDATE_SECONDS` | Opsional | Interval ISR/revalidation fetch konten. Default `300`. |
-
-### CMS
-
-| Variable | Wajib | Deskripsi |
-| --- | --- | --- |
-| `HOST` | Ya | Host Strapi. Default umum: `0.0.0.0`. |
-| `PORT` | Ya | Port Strapi. Default `1337`. |
-| `APP_KEYS` | Ya | Secret aplikasi Strapi. |
-| `API_TOKEN_SALT` | Ya | Salt untuk API token Strapi. |
-| `ADMIN_JWT_SECRET` | Ya | Secret auth admin. |
-| `TRANSFER_TOKEN_SALT` | Ya | Salt transfer token. |
-| `JWT_SECRET` | Ya | Secret JWT Strapi. |
-| `ENCRYPTION_KEY` | Ya | Kunci enkripsi internal Strapi. |
-| `DATABASE_CLIENT` | Opsional | Bila diisi `mysql`, Strapi akan memakai MySQL. Bila tidak diisi, konfigurasi default mengarah ke SQLite lokal. |
-| `DATABASE_HOST` | Jika MySQL | Host database MySQL. |
-| `DATABASE_PORT` | Jika MySQL | Port database MySQL. |
-| `DATABASE_NAME` | Jika MySQL | Nama database MySQL. |
-| `DATABASE_USERNAME` | Jika MySQL | User database MySQL. |
-| `DATABASE_PASSWORD` | Jika MySQL | Password database MySQL. |
-| `DATABASE_SSL` | Opsional | Aktifkan SSL koneksi database bila dibutuhkan. |
-| `DATABASE_POOL_MIN` | Opsional | Pool minimum koneksi DB. |
-| `DATABASE_POOL_MAX` | Opsional | Pool maksimum koneksi DB. |
-
-Contoh env production-like untuk CMS tersedia di [`cms/.env.example`](cms/.env.example).
-
-## Script yang Tersedia
+## Environment Configuration
 
 ### Frontend
 
-| Script | Fungsi |
-| --- | --- |
-| `npm run dev` | Menjalankan frontend dalam mode development |
-| `npm run build` | Build production frontend |
-| `npm run start` | Menjalankan hasil build production |
-| `npm run lint` | Menjalankan ESLint |
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical public website URL. Used for metadata, sitemap, and structured data. |
+| `STRAPI_URL` | Recommended | Base URL of the Strapi instance for server-side fetching. |
+| `NEXT_PUBLIC_STRAPI_URL` | Optional | Public alternative host for Strapi assets. |
+| `STRAPI_API_TOKEN` | Optional | Read-only Strapi API token when endpoints are not public. |
+| `CMS_REVALIDATE_SECONDS` | Optional | ISR/revalidation interval for content fetches. Defaults to `300`. |
 
 ### CMS
 
-| Script | Fungsi |
+| Variable | Required | Description |
+| --- | --- | --- |
+| `HOST` | Yes | Strapi host. Common default: `0.0.0.0`. |
+| `PORT` | Yes | Strapi port. Default: `1337`. |
+| `APP_KEYS` | Yes | Strapi application secrets. |
+| `API_TOKEN_SALT` | Yes | Salt used for API tokens. |
+| `ADMIN_JWT_SECRET` | Yes | Admin authentication secret. |
+| `TRANSFER_TOKEN_SALT` | Yes | Transfer token salt. |
+| `JWT_SECRET` | Yes | JWT secret for Strapi. |
+| `ENCRYPTION_KEY` | Yes | Internal encryption key. |
+| `DATABASE_CLIENT` | Optional | If set to `mysql`, Strapi uses MySQL. If omitted, the configuration falls back to local SQLite. |
+| `DATABASE_HOST` | For MySQL | MySQL database host. |
+| `DATABASE_PORT` | For MySQL | MySQL database port. |
+| `DATABASE_NAME` | For MySQL | MySQL database name. |
+| `DATABASE_USERNAME` | For MySQL | MySQL database user. |
+| `DATABASE_PASSWORD` | For MySQL | MySQL database password. |
+| `DATABASE_SSL` | Optional | Enables SSL for the database connection when needed. |
+| `DATABASE_POOL_MIN` | Optional | Minimum DB connection pool size. |
+| `DATABASE_POOL_MAX` | Optional | Maximum DB connection pool size. |
+
+An example production-like CMS env file is available at [`cms/.env.example`](cms/.env.example).
+
+## Available Scripts
+
+### Frontend
+
+| Script | Purpose |
 | --- | --- |
-| `npm run develop` | Menjalankan Strapi dengan auto reload |
-| `npm run build` | Build admin panel Strapi |
-| `npm run start` | Menjalankan Strapi mode production |
-| `npm run console` | Membuka Strapi console |
-| `npm run upgrade:dry` | Simulasi upgrade Strapi |
-| `npm run upgrade` | Upgrade Strapi ke versi terbaru |
+| `npm run dev` | Start the frontend in development mode |
+| `npm run build` | Create a production frontend build |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
 
-## Cara Kerja Content Layer
+### CMS
 
-Seluruh integrasi konten frontend berada di [`lib/content.ts`](lib/content.ts). File ini bertanggung jawab untuk:
+| Script | Purpose |
+| --- | --- |
+| `npm run develop` | Start Strapi with auto reload |
+| `npm run build` | Build the Strapi admin panel |
+| `npm run start` | Run Strapi in production mode |
+| `npm run console` | Open the Strapi console |
+| `npm run upgrade:dry` | Dry-run a Strapi upgrade |
+| `npm run upgrade` | Upgrade Strapi to the latest version |
 
-- membangun query REST API Strapi,
-- melakukan normalisasi relasi dan media asset,
-- menghitung `readingTimeMinutes`,
-- membentuk `headings` dari HTML artikel,
-- membangun search index sederhana,
-- menyusun payload homepage,
-- dan membuat JSON-LD untuk kebutuhan SEO.
+## How the Content Layer Works
 
-Fallback data lokal berada di [`lib/data.ts`](lib/data.ts). Mekanisme fallback ini membuat frontend tetap dapat diakses saat:
+All frontend content integration lives in [`lib/content.ts`](lib/content.ts). This file is responsible for:
 
-- Strapi belum dijalankan,
-- token API tidak tersedia,
-- request CMS gagal,
-- atau contributor hanya ingin mengerjakan UI tanpa backend.
+- building Strapi REST queries,
+- normalizing relations and media assets,
+- calculating `readingTimeMinutes`,
+- extracting `headings` from article HTML,
+- building a lightweight search index,
+- assembling homepage payloads,
+- and generating JSON-LD payloads for SEO.
 
-## Model Konten CMS
+The local fallback dataset lives in [`lib/data.ts`](lib/data.ts). This fallback mechanism allows the frontend to remain usable when:
 
-Strapi saat ini memiliki model inti berikut:
+- Strapi is not running,
+- no API token is available,
+- CMS requests fail,
+- or contributors only want to work on the UI without starting the backend.
+
+## CMS Content Models
+
+Strapi currently defines the following core models:
 
 - `article`
 - `author`
@@ -239,47 +239,47 @@ Strapi saat ini memiliki model inti berikut:
 - `shared.faq-item`
 - `shared.social-link`
 
-Dokumen rinci field dan mapping UI tersedia di [`docs/strapi-content-model.md`](docs/strapi-content-model.md).
+Detailed field definitions and UI mapping are documented in [`docs/strapi-content-model.md`](docs/strapi-content-model.md).
 
-## SEO dan Discovery
+## SEO and Discovery
 
-Frontend sudah menyiapkan beberapa fondasi discovery:
+The frontend already includes strong discovery foundations:
 
-- metadata per halaman dengan canonical URL,
-- `Organization` JSON-LD di root layout,
-- `NewsArticle`, `Person`, `BreadcrumbList`, dan `FAQPage` di halaman artikel,
-- route `robots.ts`,
-- route `sitemap.ts`,
-- metadata kategori, author, dan tag,
-- AI summary sebagai ringkasan editorial yang bisa dipakai ulang untuk snippet dan jawaban cepat.
+- page-level metadata with canonical URLs,
+- `Organization` JSON-LD in the root layout,
+- `NewsArticle`, `Person`, `BreadcrumbList`, and `FAQPage` on article pages,
+- `robots.ts`,
+- `sitemap.ts`,
+- category, author, and tag metadata,
+- and AI summary blocks that can support snippets and quick-answer experiences.
 
-## Dokumentasi Tambahan
+## Additional Documentation
 
-- [`docs/architecture.md`](docs/architecture.md) gambaran arsitektur dan alur data
-- [`docs/local-development.md`](docs/local-development.md) setup lokal untuk frontend-only dan full stack
-- [`docs/deploy.md`](docs/deploy.md) catatan deployment
-- [`docs/strapi-content-model.md`](docs/strapi-content-model.md) definisi content model
-- [`docs/brand-identity.md`](docs/brand-identity.md) positioning dan identitas brand
-- [`docs/audit-checklist.md`](docs/audit-checklist.md) audit kesiapan teknis
-- [`docs/open-source-release-checklist.md`](docs/open-source-release-checklist.md) checklist sebelum repo dipublikasikan
+- [`docs/architecture.md`](docs/architecture.md) architecture and data-flow overview
+- [`docs/local-development.md`](docs/local-development.md) local setup for frontend-only and full-stack development
+- [`docs/deploy.md`](docs/deploy.md) deployment notes
+- [`docs/strapi-content-model.md`](docs/strapi-content-model.md) CMS content model definition
+- [`docs/brand-identity.md`](docs/brand-identity.md) brand positioning and identity
+- [`docs/audit-checklist.md`](docs/audit-checklist.md) technical readiness audit
+- [`docs/open-source-release-checklist.md`](docs/open-source-release-checklist.md) pre-release open-source checklist
 
 ## Contributing
 
-Panduan kontribusi tersedia di [`CONTRIBUTING.md`](CONTRIBUTING.md). Beberapa hal penting:
+Contribution guidelines are available in [`CONTRIBUTING.md`](CONTRIBUTING.md). A few important notes:
 
-- gunakan `npm`, bukan campuran package manager lain,
-- jangan commit file rahasia, cache lokal, atau build artifact,
-- bila mengubah Next.js internals atau pola App Router, baca dulu panduan relevan di `node_modules/next/dist/docs/`,
-- perbarui dokumentasi bila ada perubahan arsitektur, script, env, atau workflow.
+- use `npm`, not a mix of multiple package managers,
+- do not commit secrets, local cache, or build artifacts,
+- if you change Next.js internals or App Router patterns, read the relevant guide in `node_modules/next/dist/docs/` first,
+- and update the documentation whenever architecture, scripts, environment variables, or workflows change.
 
 ## Code of Conduct
 
-Repositori ini mengikuti pedoman perilaku di [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+This repository follows the guidelines in [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## Security
 
-Laporan keamanan dan kebijakan responsible disclosure tersedia di [`SECURITY.md`](SECURITY.md).
+Security reporting and responsible disclosure guidelines are available in [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-Lisensi belum ditetapkan. Sebelum repository dibuka ke publik, maintainer sebaiknya menambahkan file `LICENSE` yang sesuai dengan model distribusi proyek ini.
+No license has been selected yet. Before promoting the repository as public open source, maintainers should add an appropriate `LICENSE` file.

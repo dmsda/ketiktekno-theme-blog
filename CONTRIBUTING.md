@@ -1,56 +1,56 @@
 # Contributing to KetikTekno
 
-Terima kasih sudah tertarik berkontribusi ke KetikTekno. Repo ini berisi dua aplikasi yang saling terhubung:
+Thank you for your interest in contributing to KetikTekno. This repository contains two connected applications:
 
-- frontend publik berbasis Next.js di root repo,
-- CMS Strapi di folder [`cms/`](cms/).
+- the public Next.js frontend at the repository root,
+- and the Strapi CMS inside [`cms/`](cms/).
 
-Dokumen ini menjelaskan cara berkontribusi dengan aman, konsisten, dan minim friction untuk maintainer lain.
+This document explains how to contribute in a safe, focused, and maintainable way.
 
-## Jenis Kontribusi yang Diterima
+## Types of Contributions We Welcome
 
-- Perbaikan bug
-- Peningkatan performa atau aksesibilitas
-- Penyempurnaan dokumentasi
-- Refactor yang memperjelas struktur kode
-- Penambahan fitur editorial atau SEO yang relevan dengan visi produk
-- Perbaikan content model atau integrasi frontend-CMS
+- Bug fixes
+- Performance or accessibility improvements
+- Documentation improvements
+- Refactors that improve clarity
+- Editorial or SEO-oriented features aligned with the product direction
+- CMS model updates or frontend-CMS integration improvements
 
-## Prinsip Dasar Kontribusi
+## Core Contribution Principles
 
-- Jaga perubahan tetap fokus. PR kecil lebih mudah direview daripada perubahan besar yang mencampur banyak hal.
-- Jangan commit rahasia, token, `.env`, build output, atau cache lokal.
-- Bila Anda mengubah command, env variable, folder structure, atau alur setup, ikut perbarui dokumentasi.
-- Jangan menambahkan styling concern ke Strapi. Seluruh styling tetap menjadi tanggung jawab frontend.
-- Transparan soal trade-off. Jika ada bagian yang belum selesai atau masih stub, tulis jelas di PR description.
+- Keep changes focused. Small PRs are easier to review than large mixed-scope changes.
+- Do not commit secrets, tokens, `.env` files, build output, or local cache.
+- If you change commands, environment variables, folder structure, or setup flow, update the documentation as part of the same contribution.
+- Do not move styling concerns into Strapi. Presentation should remain the responsibility of the frontend.
+- Be transparent about trade-offs. If something is incomplete or intentionally left as a stub, say so clearly in the PR description.
 
-## Sebelum Menulis Kode
+## Before You Write Code
 
-1. Baca [`README.md`](README.md) untuk memahami gambaran proyek.
-2. Baca [`docs/architecture.md`](docs/architecture.md) bila perubahan menyentuh alur data atau integrasi frontend-CMS.
-3. Jika mengubah area Next.js atau App Router, baca panduan yang relevan di `node_modules/next/dist/docs/`.
-4. Jika mengubah schema atau editorial field, baca [`docs/strapi-content-model.md`](docs/strapi-content-model.md).
+1. Read [`README.md`](README.md) to understand the project at a high level.
+2. Read [`docs/architecture.md`](docs/architecture.md) if your change affects data flow or frontend-CMS integration.
+3. If you are changing anything related to Next.js or the App Router, read the relevant guide under `node_modules/next/dist/docs/`.
+4. If you are changing schemas or editorial fields, read [`docs/strapi-content-model.md`](docs/strapi-content-model.md).
 
-Catatan penting: repo ini memakai Next.js 16 dan instruksi lokal proyek menegaskan bahwa API, struktur, dan konvensinya bisa berbeda dari asumsi lama. Jangan menebak perilaku framework tanpa mengecek dokumentasi lokal yang dibundel di repo.
+Important note: this project uses Next.js 16, and local project instructions explicitly warn that APIs, conventions, and project structure may differ from older assumptions. Do not guess framework behavior without checking the bundled docs first.
 
-## Setup Lokal
+## Local Setup
 
-### Install dependensi
+### Install dependencies
 
 ```bash
 npm install
 cd cms && npm install
 ```
 
-### Jalankan frontend saja
+### Run the frontend only
 
-Frontend akan fallback ke data lokal jika CMS tidak aktif.
+The frontend will fall back to local data if the CMS is not running.
 
 ```bash
 npm run dev
 ```
 
-### Jalankan full stack
+### Run the full stack
 
 Terminal 1:
 
@@ -65,84 +65,84 @@ Terminal 2:
 npm run dev
 ```
 
-Panduan detail tersedia di [`docs/local-development.md`](docs/local-development.md).
+See [`docs/local-development.md`](docs/local-development.md) for a fuller setup guide.
 
-## Standar Kode
+## Code Standards
 
 ### Frontend
 
-- Gunakan TypeScript.
-- Ikuti pola App Router yang sudah ada di folder [`app/`](app/).
-- Content fetching dan normalisasi data sebaiknya tetap terpusat di [`lib/content.ts`](lib/content.ts).
-- Metadata dan structured data sebaiknya memakai helper di [`lib/seo.ts`](lib/seo.ts) dan [`lib/content.ts`](lib/content.ts).
-- Jangan menambahkan state client bila route dapat tetap menjadi server component.
-- Untuk UI, pertahankan bahasa visual editorial yang sudah ada.
+- Use TypeScript.
+- Follow the existing App Router patterns in [`app/`](app/).
+- Keep content fetching and normalization centralized in [`lib/content.ts`](lib/content.ts).
+- Reuse metadata and structured-data helpers from [`lib/seo.ts`](lib/seo.ts) and [`lib/content.ts`](lib/content.ts).
+- Do not introduce client-side state unless the route or component genuinely needs it.
+- Preserve the current editorial UI language and structure unless the task explicitly requires a redesign.
 
 ### CMS
 
-- Jangan menambahkan field tanpa tujuan render, SEO, atau editorial yang jelas.
-- Pertahankan relasi inti `article -> category` dan `article -> author`.
-- Bila menambah field baru, dokumentasikan mapping UI-nya.
-- Hindari memindahkan styling concern ke content model.
+- Do not add fields without a clear rendering, SEO, or editorial purpose.
+- Preserve the core `article -> category` and `article -> author` relationships.
+- If you add fields, document their UI mapping.
+- Keep styling out of the content model.
 
-### Dokumentasi
+### Documentation
 
-- Dokumentasi boleh memakai bahasa Indonesia teknis seperti repo ini.
-- Gunakan nama file yang deskriptif dan letakkan di folder [`docs/`](docs/) bila bersifat teknis/operasional.
-- Jika fitur belum final, tulis statusnya dengan jujur.
+- Public-facing documentation should stay clear and concise.
+- Use descriptive file names and place technical/operational documents in [`docs/`](docs/).
+- If a feature is not production-ready, document that honestly.
 
-## Verifikasi Sebelum Mengirim PR
+## Verification Before Opening a PR
 
-Pilih verifikasi sesuai area yang diubah.
+Choose verification based on the scope of your change.
 
-### Untuk perubahan frontend
+### For frontend changes
 
 ```bash
 npm run lint
 ```
 
-Bila perubahan menyentuh runtime, routing, atau metadata penting, jalankan juga:
+If your change affects runtime behavior, routing, or metadata, also run:
 
 ```bash
 npm run build
 ```
 
-### Untuk perubahan CMS
+### For CMS changes
 
 ```bash
 cd cms
 npm run build
 ```
 
-### Untuk perubahan dokumentasi saja
+### For documentation-only changes
 
-- Pastikan command, path, dan nama file valid.
-- Pastikan tautan antar dokumen tidak putus.
-- Pastikan README tetap mewakili kondisi repo saat ini.
+- Make sure commands, paths, and file names are valid.
+- Make sure internal links still work.
+- Make sure the README still reflects the current state of the repository.
 
-Catatan: saat ini repo belum memiliki suite test otomatis yang komprehensif. Jika Anda menemukan gap verifikasi, sebutkan secara eksplisit di PR.
+Note: the repository does not yet include a comprehensive automated test suite. If verification gaps remain, call them out explicitly in your PR.
 
 ## Pull Request Checklist
 
-Sebelum membuka PR, cek hal berikut:
+Before opening a PR, verify the following:
 
-- [ ] Perubahan saya fokus pada satu masalah atau satu area besar yang jelas.
-- [ ] Saya tidak menyertakan `.env`, token, cache lokal, atau build output.
-- [ ] Saya sudah menjalankan verifikasi yang relevan.
-- [ ] Saya sudah memperbarui dokumentasi bila ada perubahan workflow, env, script, atau arsitektur.
-- [ ] Saya sudah menjelaskan keterbatasan, follow-up, atau risiko yang belum tertangani.
+- [ ] My change is focused on one problem or one clearly related area.
+- [ ] I am not including `.env` files, tokens, local cache, or build output.
+- [ ] I ran the verification steps relevant to my change.
+- [ ] I updated the documentation if workflows, environment variables, scripts, or architecture changed.
+- [ ] I documented limitations, follow-ups, or remaining risks where relevant.
 
-## Isu dan Diskusi
+## Issues and Discussions
 
-- Gunakan issue untuk bug report, proposal fitur, atau task dokumentasi.
-- Gunakan PR draft bila implementasi masih membutuhkan umpan balik arsitektur.
-- Untuk laporan keamanan, jangan buka issue publik. Ikuti proses di [`SECURITY.md`](SECURITY.md).
+- Use issues for bug reports, feature proposals, or documentation tasks.
+- Use a draft PR if the implementation still needs architecture-level feedback.
+- Do not report security issues in public issues. Follow the process in [`SECURITY.md`](SECURITY.md).
 
-## Area yang Cocok untuk Kontribusi Awal
+## Good First Contribution Areas
 
-- Perbaikan copy dokumentasi dan dead link
-- Penggantian placeholder legal pages
-- Integrasi newsletter yang saat ini masih stub
-- Penambahan aset brand seperti `public/logo.png`
-- Penyempurnaan search experience dan accessibility
-- Pembersihan repo agar lebih siap dipublikasikan
+- Documentation improvements and dead-link cleanup
+- Replacing placeholder legal pages
+- Integrating the newsletter form, which is currently a stub
+- Adding missing brand assets such as `public/logo.png`
+- Improving search UX and accessibility
+- Cleaning up the repository further for public open-source use

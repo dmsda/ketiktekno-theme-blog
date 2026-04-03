@@ -1,13 +1,13 @@
 # Strapi Content Model for KetikTekno
 
-Dokumen ini mendefinisikan struktur konten Strapi agar tetap tunduk pada design system KetikTekno, bukan sebaliknya. Field hanya ditambahkan bila ada fungsi UI, SEO, atau editorial yang jelas.
+This document defines the Strapi content structure for KetikTekno. The CMS is meant to serve the design system and the frontend UI, not the other way around. Fields should only be added when they have a clear UI, SEO, or editorial purpose.
 
-## Prinsip
+## Principles
 
-- UI mengambil data terstruktur dari CMS, tetapi seluruh styling tetap hidup di komponen Next.js.
-- Semua field artikel harus punya tujuan render yang eksplisit: headline, metadata, body, summary AI, FAQ, EEAT, atau structured data.
-- `publishedAt` dan `updatedAt` memakai field sistem Strapi. Jangan buat field custom baru dengan nama yang sama.
-- Collection type `article` harus mengaktifkan `draftAndPublish` supaya workflow publikasi dan `publishedAt` konsisten.
+- The UI consumes structured data from the CMS, but all styling remains inside the Next.js components.
+- Every article field should have an explicit rendering purpose: headline, metadata, body, AI summary, FAQ, EEAT, or structured data.
+- `publishedAt` and `updatedAt` should use Strapi system fields. Do not create custom fields with the same meaning.
+- The `article` collection type should keep `draftAndPublish` enabled so publishing workflow and `publishedAt` stay consistent.
 
 ## Collection Types
 
@@ -15,56 +15,56 @@ Dokumen ini mendefinisikan struktur konten Strapi agar tetap tunduk pada design 
 
 Custom fields:
 
-| Field | Type | Required | Tujuan |
+| Field | Type | Required | Purpose |
 | --- | --- | --- | --- |
-| `title` | string | yes | H1 dan title utama metadata |
-| `slug` | uid | yes | URL artikel `/[slug]` |
-| `excerpt` | text | yes | subheadline, listing excerpt, fallback meta description |
-| `content` | richtext | yes | body artikel, dirender ke prose system |
-| `featuredImage` | media single image | yes | hero image dan kartu artikel |
-| `category` | relation many-to-one -> `category` | yes | badge, navigasi kategori, section metadata |
-| `author` | relation many-to-one -> `author` | yes | metadata section, EEAT, schema Person |
-| `metaTitle` | string | yes | title SEO dan open graph title |
-| `metaDescription` | text | yes | meta description dan OG description |
-| `keywords` | json array of string | no | tag/topical clustering dan sitemap tag route |
-| `ogImage` | media single image | yes | open graph dan social card |
-| `aiSummary` | text | yes | jawaban langsung, GEO snippet, summary block |
-| `faq` | repeatable component `shared.faq-item` | yes | FAQ UI dan FAQPage schema |
+| `title` | string | yes | Main H1 and default page title |
+| `slug` | uid | yes | Article URL at `/[slug]` |
+| `excerpt` | text | yes | Subheadline, listing excerpt, fallback meta description |
+| `content` | richtext | yes | Article body rendered into the prose system |
+| `featuredImage` | media single image | yes | Hero image and article card thumbnail |
+| `category` | relation many-to-one -> `category` | yes | Badge, category navigation, section metadata |
+| `author` | relation many-to-one -> `author` | yes | Byline, EEAT, author schema |
+| `metaTitle` | string | yes | SEO title and Open Graph title |
+| `metaDescription` | text | yes | Meta description and Open Graph description |
+| `keywords` | json array of string | no | Topical clustering and tag archive generation |
+| `ogImage` | media single image | yes | Open Graph and social card image |
+| `aiSummary` | text | yes | Direct answer block, GEO snippet, summary panel |
+| `faq` | repeatable component `shared.faq-item` | yes | FAQ UI and FAQPage schema |
 
 System fields:
 
-| Field | Asal | Tujuan |
+| Field | Source | Purpose |
 | --- | --- | --- |
-| `publishedAt` | Strapi draft/publish | timestamp publikasi artikel |
-| `updatedAt` | Strapi core timestamps | freshness label dan `dateModified` schema |
+| `publishedAt` | Strapi draft/publish | Article publication timestamp |
+| `updatedAt` | Strapi core timestamps | Freshness label and `dateModified` schema |
 
 Editorial rules:
 
-- Paragraf pertama harus menjawab intent utama pembaca.
-- Body harus punya struktur H2/H3 yang jelas.
-- Sertakan bullet points dan internal link saat relevan.
-- FAQ minimal satu item untuk artikel yang mengincar zero-click / voice search.
+- The first paragraph should answer the reader's primary intent quickly.
+- The body should contain a clear H2/H3 structure.
+- Include bullet points and internal links when relevant.
+- Add at least one FAQ item for articles targeting zero-click, voice-search, or quick-answer discovery.
 
 ### `author`
 
-| Field | Type | Required | Tujuan |
+| Field | Type | Required | Purpose |
 | --- | --- | --- | --- |
-| `name` | string | yes | byline, author page, schema Person |
-| `slug` | uid | recommended | URL author stabil `/author/[slug]` |
-| `bio` | text | yes | author profile dan EEAT |
-| `avatar` | media single image | no | avatar author |
-| `expertise` | json array of string | yes | badge expertise di author/article page |
-| `socialLinks` | repeatable component `shared.social-link` | no | hubungan ke profil publik dan schema `sameAs` |
+| `name` | string | yes | Byline, author page, Person schema |
+| `slug` | uid | recommended | Stable author URL at `/author/[slug]` |
+| `bio` | text | yes | Author profile and EEAT |
+| `avatar` | media single image | no | Author avatar |
+| `expertise` | json array of string | yes | Expertise badges on author and article pages |
+| `socialLinks` | repeatable component `shared.social-link` | no | Public profile links and `sameAs` schema |
 
 ### `category`
 
-| Field | Type | Required | Tujuan |
+| Field | Type | Required | Purpose |
 | --- | --- | --- | --- |
-| `name` | string | yes | label kategori |
-| `slug` | uid | yes | URL kategori `/category/[slug]` |
-| `description` | text | yes | intro kategori dan metadata |
+| `name` | string | yes | Category label |
+| `slug` | uid | yes | Category URL at `/category/[slug]` |
+| `description` | text | yes | Category intro and metadata description |
 
-Rekomendasi kategori editorial final:
+Recommended editorial categories:
 
 - Gadget
 - AI
@@ -90,35 +90,35 @@ Rekomendasi kategori editorial final:
 | `label` | string | yes |
 | `url` | string | yes |
 
-## Data to UI Mapping
+## Data-to-UI Mapping
 
 | CMS Field | UI Target |
 | --- | --- |
-| `title` | H1 / headline blocks |
-| `excerpt` | subheadline / article cards |
-| `content` | prose body |
-| `featuredImage` | hero, cards, list thumbnails |
-| `category` | badge, section link, archive page |
-| `author` | metadata row, author section, author archive |
+| `title` | H1 and headline blocks |
+| `excerpt` | Subheadline and article cards |
+| `content` | Main article prose body |
+| `featuredImage` | Hero, cards, and list thumbnails |
+| `category` | Badge, section link, category archive |
+| `author` | Metadata row, author section, author archive |
 | `aiSummary` | AI summary block |
-| `faq` | FAQ accordion/cards |
+| `faq` | FAQ list or accordion section |
 | `metaTitle` + `metaDescription` | `generateMetadata()` |
-| `ogImage` | Open Graph / Twitter card |
-| `publishedAt` + `updatedAt` | tanggal tampil, freshness, schema |
+| `ogImage` | Open Graph and Twitter cards |
+| `publishedAt` + `updatedAt` | Visible date labels, freshness signals, structured data |
 
 ## SEO Mapping
 
 - `metaTitle` -> `metadata.title`
 - `metaDescription` -> `metadata.description`
-- `ogImage` -> `openGraph.images` + `twitter.images`
-- `aiSummary` -> summary block dan source untuk AI-first snippet
+- `ogImage` -> `openGraph.images` and `twitter.images`
+- `aiSummary` -> summary block and AI-oriented snippet content
 - `faq` -> FAQPage JSON-LD
 - `author` -> Person JSON-LD
 - `article` -> NewsArticle JSON-LD
 
-## REST Query Requirements
+## Required REST Populate Rules
 
-Frontend membutuhkan populate berikut untuk artikel:
+The frontend currently expects the following populate rules for article fetches:
 
 ```txt
 populate[featuredImage]=*
@@ -131,7 +131,7 @@ populate[faq]=*
 
 ## Validation Checklist
 
-- `title`, `slug`, `excerpt`, `content`, `featuredImage`, `category`, `author`, `metaTitle`, `metaDescription`, `ogImage`, dan `aiSummary` tidak boleh kosong.
-- `publishedAt` harus berasal dari artikel yang sudah published.
-- `updatedAt` harus ditampilkan di halaman artikel.
-- Jangan tambahkan field styling seperti warna, ukuran font, radius, atau class CSS ke CMS.
+- `title`, `slug`, `excerpt`, `content`, `featuredImage`, `category`, `author`, `metaTitle`, `metaDescription`, `ogImage`, and `aiSummary` must never be empty.
+- `publishedAt` should only come from published articles.
+- `updatedAt` should be displayed on the article page.
+- Do not add styling fields such as colors, font sizes, border radius, or CSS classes to the CMS.

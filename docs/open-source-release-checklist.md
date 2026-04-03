@@ -1,63 +1,63 @@
 # Open Source Release Checklist
 
-Gunakan checklist ini sebelum mendorong repo KetikTekno ke GitHub sebagai proyek open source publik.
+Use this checklist before publishing KetikTekno to GitHub as a public open-source repository.
 
-## 1. Legal dan Governance
+## 1. Legal and Governance
 
-- [ ] Tambahkan file `LICENSE` yang sesuai.
-- [ ] Pastikan [`README.md`](../README.md) sudah mencerminkan kondisi proyek terkini.
-- [ ] Pastikan [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md), dan [`SECURITY.md`](../SECURITY.md) sudah final.
-- [ ] Tentukan kanal resmi maintainer untuk laporan keamanan dan pelanggaran komunitas.
+- [ ] Add a `LICENSE` file.
+- [ ] Make sure [`README.md`](../README.md) accurately reflects the current state of the project.
+- [ ] Make sure [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md), and [`SECURITY.md`](../SECURITY.md) are final and ready.
+- [ ] Define the official maintainer channels for security and community reports.
 
-## 2. Kebersihan Repository
+## 2. Repository Cleanliness
 
-- [ ] Pastikan `.next/`, `.npm-cache/`, `cms/node_modules/`, `cms/build/`, `cms/dist/`, dan artefak lokal lain tidak ikut ter-commit.
-- [ ] Pastikan file `.env` tidak ikut masuk git.
-- [ ] Periksa apakah ada file besar atau cache transient yang sudah terlanjur di-stage.
-- [ ] Pastikan `.gitignore` sudah memblokir artefak lokal yang umum muncul saat development.
+- [ ] Ensure `.next/`, `.npm-cache/`, `cms/node_modules/`, `cms/build/`, `cms/dist/`, and other local artifacts are not committed.
+- [ ] Ensure `.env` files are not committed.
+- [ ] Check whether large files or transient cache entries are still staged.
+- [ ] Make sure `.gitignore` blocks the common local artifacts generated during development.
 
-## 3. Rahasia dan Konfigurasi
+## 3. Secrets and Configuration
 
-- [ ] Hapus token API, password database, dan secret Strapi dari commit history maupun staging area.
-- [ ] Pastikan hanya file contoh seperti `.env.example` yang dibagikan.
-- [ ] Tinjau `STRAPI_API_TOKEN` agar hanya memiliki akses minimum yang diperlukan.
-- [ ] Tinjau konfigurasi CORS dan middleware keamanan di [`cms/config/middlewares.ts`](../cms/config/middlewares.ts).
+- [ ] Remove API tokens, database passwords, and Strapi secrets from both the working tree and the Git history if needed.
+- [ ] Make sure only example files such as `.env.example` are shared publicly.
+- [ ] Review `STRAPI_API_TOKEN` permissions and keep them as narrow as possible.
+- [ ] Review CORS and security middleware in [`cms/config/middlewares.ts`](../cms/config/middlewares.ts).
 
-## 4. Kesiapan Produk
+## 4. Product Readiness
 
-- [ ] Tambahkan `public/logo.png` atau sesuaikan helper structured data agar tidak merujuk asset yang tidak ada.
-- [ ] Putuskan apakah form newsletter akan dihubungkan ke provider nyata atau diberi label jelas sebagai stub.
-- [ ] Ganti placeholder halaman `privacy` dan `terms` dengan dokumen final bila repo akan dipakai untuk production.
-- [ ] Verifikasi alamat email brand dan domain publik yang disebut di repo.
+- [ ] Add `public/logo.png` or update the structured-data helper so it does not reference a missing asset.
+- [ ] Decide whether the newsletter form should be connected to a real provider or clearly documented as a stub.
+- [ ] Replace the placeholder `privacy` and `terms` pages if the repository is intended for production use.
+- [ ] Verify the brand emails and public domain references used in the repository.
 
-## 5. Dokumentasi Teknis
+## 5. Technical Documentation
 
-- [ ] Pastikan panduan setup lokal berhasil diikuti dari mesin baru.
-- [ ] Pastikan dokumen deployment masih relevan dengan infrastruktur target.
-- [ ] Pastikan model konten Strapi di dokumentasi sesuai schema yang ada.
-- [ ] Tambahkan changelog atau release notes bila Anda membuka repo setelah periode pengembangan privat yang panjang.
+- [ ] Confirm that the local setup guide works on a clean machine.
+- [ ] Confirm that the deployment guide still matches the intended infrastructure.
+- [ ] Confirm that the Strapi content-model documentation matches the actual schema.
+- [ ] Add release notes or a changelog entry if the repo is being opened after a long private development phase.
 
-## 6. Validasi Teknis
+## 6. Technical Validation
 
-- [ ] Jalankan `npm run lint` di root.
-- [ ] Jalankan `npm run build` di root bila ingin memverifikasi build frontend production.
-- [ ] Jalankan `cd cms && npm run build` untuk memastikan admin Strapi tetap dapat dibangun.
-- [ ] Lakukan smoke test untuk homepage, halaman artikel, arsip kategori, author, tag, sitemap, dan robots.
+- [ ] Run `npm run lint` in the project root.
+- [ ] Run `npm run build` in the root if you want to verify the frontend production build.
+- [ ] Run `cd cms && npm run build` to confirm the Strapi admin still builds correctly.
+- [ ] Smoke-test the homepage, article pages, category archives, author pages, tag archives, sitemap, and robots routes.
 
 ## 7. GitHub Project Setup
 
-- [ ] Aktifkan GitHub private vulnerability reporting.
-- [ ] Tambahkan deskripsi repo, website, dan topics yang relevan.
-- [ ] Siapkan branch protection untuk branch utama.
-- [ ] Tentukan apakah issue tracker, discussions, atau PR template akan dipakai sejak hari pertama.
+- [ ] Enable GitHub private vulnerability reporting.
+- [ ] Add repository description, website URL, and relevant repository topics.
+- [ ] Configure branch protection for the default branch.
+- [ ] Decide whether issue templates, pull request templates, or GitHub Discussions should be enabled from day one.
 
-## Catatan Repo Ini
+## Current Repository Notes
 
-Saat dokumen ini dibuat, ada beberapa item yang secara khusus perlu diperhatikan sebelum repo KetikTekno dibuka ke publik:
+At the time this document was written, the following items deserve extra attention before a polished public release:
 
-- lisensi belum dipilih,
-- aset `public/logo.png` belum tersedia,
-- halaman legal masih placeholder,
-- dan worktree pernah menunjukkan cache `.npm-cache` serta file `cms/.env` ikut berada di staging area.
+- no license has been selected yet,
+- `public/logo.png` is still missing,
+- the legal pages are still placeholders,
+- and the repository previously contained tracked `.npm-cache` data and a local `cms/.env`, both of which should be kept out of the public release.
 
-Sebelum publish, pastikan area-area itu benar-benar dibersihkan.
+Clean up these areas before broader promotion.

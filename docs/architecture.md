@@ -1,38 +1,38 @@
-# Arsitektur KetikTekno
+# KetikTekno Architecture
 
-Dokumen ini menjelaskan bagaimana frontend Next.js, content layer, dan Strapi CMS saling terhubung di dalam repo KetikTekno.
+This document explains how the Next.js frontend, the content layer, and the Strapi CMS work together inside the KetikTekno repository.
 
-## Gambaran Umum
+## Overview
 
-KetikTekno memakai arsitektur headless:
+KetikTekno uses a headless architecture:
 
-- frontend publik bertanggung jawab atas rendering UI, routing, metadata, dan SEO,
-- Strapi bertanggung jawab atas authoring, content model, dan distribusi data melalui REST API,
-- dan fallback dataset lokal menjaga frontend tetap bisa berjalan saat CMS tidak tersedia.
+- the public frontend handles UI rendering, routing, metadata, and SEO,
+- Strapi handles authoring, content modeling, and content delivery through the REST API,
+- and a local fallback dataset keeps the frontend usable when the CMS is unavailable.
 
-## Diagram Sistem
+## System Diagram
 
 ```mermaid
 flowchart LR
-  Editors["Editor / Maintainer"] -->|Create & update content| Strapi["Strapi CMS"]
+  Editors["Editors / Maintainers"] -->|Create and update content| Strapi["Strapi CMS"]
   Strapi -->|REST API + media| Next["Next.js Frontend"]
   Legacy["Fallback data: lib/data.ts"] --> Next
-  Next -->|SSR / ISR / metadata| Readers["Pembaca"]
-  Next -->|sitemap, robots, JSON-LD| Search["Search Engine / AI Discovery"]
+  Next -->|SSR / ISR / metadata| Readers["Readers"]
+  Next -->|sitemap, robots, JSON-LD| Search["Search Engines / AI Discovery"]
 ```
 
-## Komponen Utama
+## Main Components
 
-### 1. Frontend Next.js
+### 1. Next.js Frontend
 
-Frontend berada di root repo dan menggunakan App Router. Tanggung jawab utamanya:
+The frontend lives at the repository root and uses the App Router. Its main responsibilities are:
 
-- merender homepage, article page, archive page, dan halaman statis,
-- mengambil data dari Strapi melalui helper di [`lib/content.ts`](../lib/content.ts),
-- menghasilkan metadata per halaman melalui [`lib/seo.ts`](../lib/seo.ts),
-- dan menyusun structured data untuk kebutuhan discovery.
+- rendering the homepage, article pages, archive pages, and static pages,
+- fetching data from Strapi through helpers in [`lib/content.ts`](../lib/content.ts),
+- generating page metadata through [`lib/seo.ts`](../lib/seo.ts),
+- and assembling structured data for search and AI discovery.
 
-Route penting:
+Important routes:
 
 - [`app/page.tsx`](../app/page.tsx)
 - [`app/[slug]/page.tsx`](../app/[slug]/page.tsx)
@@ -44,114 +44,114 @@ Route penting:
 
 ### 2. Content Layer
 
-Layer ini menjadi adapter antara frontend dan sumber konten. Ia hidup di [`lib/content.ts`](../lib/content.ts).
+The content layer acts as the adapter between the frontend and content sources. It lives in [`lib/content.ts`](../lib/content.ts).
 
-Tugas utamanya:
+Its responsibilities include:
 
-- membangun query string Strapi,
-- melakukan fetch dengan revalidation,
-- menormalisasi entity dan relasi,
-- menyusun fallback image, author, category, dan excerpt,
-- membentuk daftar heading dari rich text HTML,
-- menghitung reading time,
-- membangun search index,
-- dan membuat JSON-LD untuk halaman artikel.
+- building Strapi query strings,
+- fetching content with revalidation,
+- normalizing entities and relations,
+- generating fallback images, authors, categories, and excerpts,
+- extracting heading anchors from rich-text HTML,
+- calculating reading time,
+- building a lightweight search index,
+- and generating JSON-LD objects for article pages.
 
-### 3. CMS Strapi
+### 3. Strapi CMS
 
-CMS hidup di folder [`cms/`](../cms/). Area ini menangani:
+The CMS lives in [`cms/`](../cms/). It handles:
 
-- content types `article`, `author`, dan `category`,
-- komponen `faq-item` dan `social-link`,
-- konfigurasi database,
-- middleware keamanan dan CORS,
-- serta admin panel editorial.
+- the `article`, `author`, and `category` content types,
+- the `faq-item` and `social-link` components,
+- database configuration,
+- security middleware and CORS,
+- and the editorial admin panel.
 
-Schema berada di:
+Schema files:
 
 - [`cms/src/api/article/content-types/article/schema.json`](../cms/src/api/article/content-types/article/schema.json)
 - [`cms/src/api/author/content-types/author/schema.json`](../cms/src/api/author/content-types/author/schema.json)
 - [`cms/src/api/category/content-types/category/schema.json`](../cms/src/api/category/content-types/category/schema.json)
 
-## Alur Data
+## Data Flow
 
-### Alur normal
+### Normal flow
 
-1. Editor memublikasikan konten di Strapi.
-2. Frontend memanggil endpoint REST Strapi, misalnya `articles`, `authors`, atau `categories`.
-3. Response dinormalisasi menjadi tipe `CmsArticle`, `CmsAuthor`, dan `CmsCategory`.
-4. Halaman Next.js menggunakan data itu untuk render UI dan metadata.
+1. Editors publish content in Strapi.
+2. The frontend calls Strapi REST endpoints such as `articles`, `authors`, and `categories`.
+3. Responses are normalized into `CmsArticle`, `CmsAuthor`, and `CmsCategory`.
+4. Next.js pages use that normalized data to render the UI and metadata.
 
-### Alur fallback
+### Fallback flow
 
-1. Jika `STRAPI_URL` tidak tersedia atau request Strapi gagal, fungsi fetch mengembalikan `null`.
-2. Frontend lalu memakai fallback dataset dari [`lib/data.ts`](../lib/data.ts).
-3. Halaman tetap bisa dirender untuk kebutuhan pengembangan UI atau demo lokal.
+1. If `STRAPI_URL` is not available or a Strapi request fails, the fetch helper returns `null`.
+2. The frontend then falls back to [`lib/data.ts`](../lib/data.ts).
+3. Pages can still render for UI development, demos, or partial local setups.
 
-Implikasinya:
+This means:
 
-- contributor frontend tidak wajib menjalankan Strapi untuk memulai,
-- tetapi pengujian integrasi konten nyata tetap perlu dilakukan sebelum merge fitur yang menyentuh CMS.
+- frontend contributors do not have to run Strapi to get started,
+- but CMS-integrated changes should still be tested against a real Strapi instance before merging.
 
-## Caching dan Revalidation
+## Caching and Revalidation
 
-Fetch Strapi memakai `next.fetch` dengan `revalidate` yang diambil dari `CMS_REVALIDATE_SECONDS`. Default-nya 300 detik.
+Strapi requests use `fetch` with `revalidate`, driven by `CMS_REVALIDATE_SECONDS`. The default is 300 seconds.
 
-Selain itu:
+In addition:
 
-- banyak fungsi dibungkus `cache()` untuk mengurangi kerja ulang,
-- route artikel, kategori, author, dan tag juga mengekspor `revalidate = 300`,
-- dan sitemap dibangun dari payload konten terkini hasil layer yang sama.
+- many content helpers are wrapped with `cache()` to reduce repeated work,
+- article, category, author, and tag routes export `revalidate = 300`,
+- and the sitemap is generated from the same content layer payloads.
 
-## Search dan Navigasi
+## Search and Navigation
 
-Navigasi utama dirakit di [`components/layout/Navbar.tsx`](../components/layout/Navbar.tsx). Komponen ini menerima:
+Primary navigation is assembled in [`components/layout/Navbar.tsx`](../components/layout/Navbar.tsx). The component receives:
 
-- daftar kategori untuk menu desktop dan mobile,
-- search index sederhana untuk overlay pencarian di sisi klien.
+- the category list for desktop and mobile navigation,
+- a small search index for the client-side search overlay.
 
-Search saat ini:
+Current search behavior:
 
-- bukan full-text engine eksternal,
-- bekerja dengan pencocokan string sederhana,
-- hanya menampilkan maksimal 4 hasil,
-- dan baru aktif setelah pengguna mengetik minimal 3 karakter.
+- it is not a full-text external engine,
+- it uses simple string matching,
+- it only returns up to 4 results,
+- and it activates after the user types at least 3 characters.
 
-## SEO dan Structured Data
+## SEO and Structured Data
 
-KetikTekno menempatkan SEO sebagai bagian dari arsitektur, bukan lapisan tambahan belakangan.
+SEO is treated as part of the architecture, not as an afterthought.
 
-Implementasi saat ini mencakup:
+Current implementation includes:
 
-- metadata root, article, category, author, dan tag,
-- `Organization` JSON-LD di root layout,
-- `NewsArticle`, `Person`, `BreadcrumbList`, dan `FAQPage` di halaman artikel,
+- root, article, category, author, and tag metadata,
+- `Organization` JSON-LD in the root layout,
+- `NewsArticle`, `Person`, `BreadcrumbList`, and `FAQPage` on article pages,
 - `robots.ts`,
 - `sitemap.ts`,
-- dan AI summary sebagai ringkasan editorial yang juga bermanfaat untuk discovery.
+- and AI summary fields that support snippets and quick-answer experiences.
 
-Catatan penting:
+Important note:
 
-- helper structured data saat ini mengacu pada `/logo.png`,
-- tetapi aset itu belum tersedia di [`public/`](../public/),
-- sehingga maintainer perlu menambahkannya sebelum rilis publik penuh.
+- structured-data helpers currently reference `/logo.png`,
+- but that asset does not exist in [`public/`](../public/),
+- so maintainers should add it before a polished public release.
 
-## Konvensi Desain Sistem Konten
+## Content System Design Rules
 
-Beberapa keputusan desain penting:
+Several architecture decisions are intentional:
 
-- CMS hanya menyimpan data, bukan styling.
-- Frontend memegang kontrol penuh atas presentasi.
-- Field CMS hanya ditambahkan bila ada kegunaan render, SEO, atau editorial yang jelas.
-- Route author, category, dan tag tetap stabil lewat slug.
+- the CMS stores content, not styling,
+- the frontend retains full control over presentation,
+- CMS fields should only be added when they have a clear UI, SEO, or editorial purpose,
+- author, category, and tag routes should remain stable through slugs.
 
-Dokumen detailnya ada di [`docs/strapi-content-model.md`](strapi-content-model.md).
+See [`docs/strapi-content-model.md`](strapi-content-model.md) for the detailed content-model rules.
 
-## Area yang Masih Stub atau Perlu Penyempurnaan
+## Areas That Are Still Stubbed or Incomplete
 
-- Form newsletter masih stub dan hanya menampilkan alert.
-- Halaman `privacy` dan `terms` masih placeholder.
-- Belum ada test suite otomatis yang lengkap.
-- Lisensi open source belum dipilih.
+- The newsletter form is still a stub and currently only shows an alert.
+- The `privacy` and `terms` pages are still placeholders.
+- There is not yet a comprehensive automated test suite.
+- No open-source license has been selected yet.
 
-Area-area ini tidak menghalangi pengembangan, tetapi sebaiknya dibereskan sebelum publikasi besar atau adopsi komunitas lebih luas.
+These gaps do not block development, but they should be addressed before broader public promotion or production use.

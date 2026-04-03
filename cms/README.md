@@ -1,22 +1,23 @@
 # KetikTekno CMS
 
-Folder ini berisi aplikasi Strapi yang menjadi backend konten untuk KetikTekno. CMS ini menyuplai artikel, author, kategori, FAQ, dan metadata SEO ke frontend Next.js di root repo.
+This folder contains the Strapi application that powers KetikTekno's content backend. The CMS supplies articles, authors, categories, FAQ entries, and SEO metadata to the Next.js frontend in the root repository.
 
-## Peran CMS dalam Sistem
+## The CMS Role in the System
 
-Strapi di repo ini bertanggung jawab untuk:
+This Strapi app is responsible for:
 
-- mengelola content type editorial,
-- menyediakan REST API untuk frontend,
-- menyimpan relasi author dan category,
-- mengelola asset media,
-- serta mendukung kebutuhan EEAT, FAQ, dan structured data.
+- managing editorial content types,
+- serving content through a REST API,
+- storing author and category relationships,
+- managing media assets,
+- supporting EEAT-related author data,
+- and providing FAQ and metadata fields used for structured data.
 
-Frontend yang mengonsumsi CMS berada di root repo. Lihat [`README.md`](../README.md) untuk gambaran proyek lengkap.
+The frontend that consumes this CMS lives at the repository root. See [`../README.md`](../README.md) for the full project overview.
 
 ## Content Types
 
-CMS saat ini memiliki model inti:
+The CMS currently defines these core models:
 
 - `article`
 - `author`
@@ -24,12 +25,12 @@ CMS saat ini memiliki model inti:
 - `shared.faq-item`
 - `shared.social-link`
 
-Dokumen field-by-field tersedia di [`../docs/strapi-content-model.md`](../docs/strapi-content-model.md).
+Field-by-field documentation is available in [`../docs/strapi-content-model.md`](../docs/strapi-content-model.md).
 
-## Prasyarat
+## Requirements
 
-- Node.js 20.x atau lebih baru
-- npm 10.x atau lebih baru
+- Node.js 20.x or newer
+- npm 10.x or newer
 
 ## Install
 
@@ -37,11 +38,11 @@ Dokumen field-by-field tersedia di [`../docs/strapi-content-model.md`](../docs/s
 npm install
 ```
 
-## Menjalankan Secara Lokal
+## Running Locally
 
-### Opsi cepat: SQLite lokal
+### Quick option: local SQLite
 
-Buat file `.env` minimal tanpa `DATABASE_CLIENT=mysql` agar konfigurasi default jatuh ke SQLite:
+Create a minimal `.env` file without `DATABASE_CLIENT=mysql` so the default configuration falls back to SQLite:
 
 ```env
 HOST=0.0.0.0
@@ -54,65 +55,65 @@ JWT_SECRET=dev-jwt-secret
 ENCRYPTION_KEY=dev-encryption-key
 ```
 
-Lalu jalankan:
+Then run:
 
 ```bash
 npm run develop
 ```
 
-### Opsi production-like: MySQL
+### Production-like option: MySQL
 
-Gunakan file contoh:
+Start from the example file:
 
 ```bash
 cp .env.example .env
 ```
 
-Isi seluruh nilai database MySQL dan secret Strapi, lalu jalankan:
+Fill in your MySQL values and Strapi secrets, then run:
 
 ```bash
 npm run develop
 ```
 
-## Script yang Tersedia
+## Available Scripts
 
-| Script | Fungsi |
+| Script | Purpose |
 | --- | --- |
-| `npm run develop` | Menjalankan Strapi dengan auto reload |
-| `npm run build` | Build admin panel Strapi |
-| `npm run start` | Menjalankan Strapi mode production |
-| `npm run console` | Membuka console Strapi |
-| `npm run strapi` | Menjalankan CLI Strapi |
-| `npm run upgrade:dry` | Simulasi upgrade Strapi |
+| `npm run develop` | Start Strapi with auto reload |
+| `npm run build` | Build the Strapi admin panel |
+| `npm run start` | Start Strapi in production mode |
+| `npm run console` | Open the Strapi console |
+| `npm run strapi` | Run the Strapi CLI |
+| `npm run upgrade:dry` | Dry-run a Strapi upgrade |
 | `npm run upgrade` | Upgrade Strapi |
 
-## File Konfigurasi Penting
+## Important Configuration Files
 
-- [`config/database.ts`](config/database.ts) konfigurasi koneksi database
-- [`config/middlewares.ts`](config/middlewares.ts) security middleware dan CORS
-- [`config/api.ts`](config/api.ts) limit default REST API
-- [`src/api/article/content-types/article/schema.json`](src/api/article/content-types/article/schema.json) schema artikel
-- [`src/api/author/content-types/author/schema.json`](src/api/author/content-types/author/schema.json) schema author
-- [`src/api/category/content-types/category/schema.json`](src/api/category/content-types/category/schema.json) schema kategori
+- [`config/database.ts`](config/database.ts) database connection configuration
+- [`config/middlewares.ts`](config/middlewares.ts) security middleware and CORS
+- [`config/api.ts`](config/api.ts) REST API limits
+- [`src/api/article/content-types/article/schema.json`](src/api/article/content-types/article/schema.json) article schema
+- [`src/api/author/content-types/author/schema.json`](src/api/author/content-types/author/schema.json) author schema
+- [`src/api/category/content-types/category/schema.json`](src/api/category/content-types/category/schema.json) category schema
 
-## Integrasi dengan Frontend
+## Frontend Integration
 
-Frontend Next.js memakai:
+The Next.js frontend uses:
 
-- endpoint `articles`, `authors`, dan `categories`,
-- populate relation untuk `featuredImage`, `ogImage`, `author.avatar`, `author.socialLinks`, dan `faq`,
-- token API read-only bila diperlukan melalui `STRAPI_API_TOKEN`.
+- the `articles`, `authors`, and `categories` endpoints,
+- populated relations for `featuredImage`, `ogImage`, `author.avatar`, `author.socialLinks`, and `faq`,
+- and an optional read-only API token exposed through `STRAPI_API_TOKEN`.
 
-Normalisasi data dilakukan di [`../lib/content.ts`](../lib/content.ts).
+Data normalization happens in [`../lib/content.ts`](../lib/content.ts).
 
-## Catatan Operasional
+## Operational Notes
 
-- Untuk repo open source, jangan commit file `.env`.
-- Jika ingin membuka endpoint ke frontend secara aman, lebih baik gunakan API token read-only daripada token admin.
-- Bila Anda menambah field baru, perbarui juga dokumentasi content model dan mapping UI.
-- Jangan memindahkan keputusan styling ke CMS.
+- Do not commit `.env` files in an open-source workflow.
+- If the frontend needs protected access, prefer a narrow read-only API token instead of an admin credential.
+- If you add a new field, also update the content-model documentation and UI mapping notes.
+- Do not move styling decisions into the CMS.
 
-## Dokumentasi Terkait
+## Related Documentation
 
 - [`../README.md`](../README.md)
 - [`../docs/local-development.md`](../docs/local-development.md)

@@ -1,59 +1,59 @@
 # Code of Conduct
 
-KetikTekno ingin menjadi repositori yang ramah, fokus, dan aman untuk dikembangkan bersama. Dokumen ini berlaku untuk issue, pull request, code review, discussion, dan seluruh interaksi komunitas yang terkait dengan proyek ini.
+KetikTekno aims to be a respectful, focused, and safe project to build in public. This code of conduct applies to issues, pull requests, code reviews, discussions, and all project-related community interactions.
 
-## Perilaku yang Diharapkan
+## Expected Behavior
 
-- Bersikap hormat, sabar, dan profesional.
-- Berasumsi niat baik, terutama saat mendiskusikan bug atau keputusan desain.
-- Memberi kritik pada ide, implementasi, atau proses, bukan pada orangnya.
-- Menjelaskan konteks teknis dengan jelas agar contributor lain dapat mengikuti diskusi.
-- Membantu menjaga repo tetap aman, termasuk dengan tidak membagikan rahasia atau kerentanan secara sembarangan.
+- Be respectful, patient, and professional.
+- Assume good intent, especially when discussing bugs or design decisions.
+- Critique ideas, implementations, and processes, not people.
+- Explain technical context clearly so other contributors can follow the discussion.
+- Help keep the repository safe, including by not exposing secrets or vulnerabilities carelessly.
 
-## Perilaku yang Tidak Diterima
+## Unacceptable Behavior
 
-- Pelecehan, intimidasi, atau serangan personal.
-- Ujaran kebencian, diskriminasi, atau penghinaan berdasarkan identitas pribadi.
-- Doxxing, ancaman, atau publikasi informasi pribadi tanpa izin.
-- Spam, trolling, flame war, atau komunikasi yang sengaja memancing konflik.
-- Membocorkan rahasia, kredensial, atau celah keamanan di ruang publik proyek.
+- Harassment, intimidation, or personal attacks
+- Hate speech, discrimination, or demeaning language based on personal identity
+- Doxxing, threats, or publishing private information without consent
+- Spam, trolling, flame wars, or deliberately disruptive behavior
+- Exposing secrets, credentials, or security issues in public project spaces
 
-## Cara Menangani Ketidaksepakatan
+## Handling Disagreements
 
-- Jelaskan masalahnya secara spesifik.
-- Tawarkan bukti, reproduksi, atau alternatif yang konkret.
-- Bila diskusi memanas, maintainer berhak menghentikan thread dan meminta percakapan dilanjutkan secara lebih terstruktur.
+- Be specific about the problem.
+- Offer evidence, reproduction steps, or concrete alternatives.
+- If a discussion becomes unproductive, maintainers may pause or redirect it into a more structured format.
 
-## Tanggung Jawab Maintainer
+## Maintainer Responsibilities
 
-Maintainer berhak:
+Maintainers may:
 
-- mengarahkan ulang diskusi agar kembali fokus,
-- menutup thread yang tidak produktif,
-- menolak kontribusi yang bertentangan dengan keamanan, kualitas, atau arah proyek,
-- dan mengambil tindakan moderasi bila terjadi pelanggaran pedoman ini.
+- redirect discussions to keep them constructive,
+- close threads that are no longer productive,
+- reject contributions that conflict with project security, quality, or direction,
+- and take moderation action when this code of conduct is violated.
 
-## Pelaporan
+## Reporting
 
-Jika Anda mengalami atau menyaksikan pelanggaran pedoman ini, hubungi maintainer secara privat. Sampai kanal komunitas khusus tersedia, laporan dapat dikirim ke `redaksi@ketiktekno.com` dengan subjek `[CODE OF CONDUCT]`.
+If you experience or witness a violation of this code of conduct, contact the maintainers privately. Until a dedicated community channel exists, reports can be sent to `redaksi@ketiktekno.com` with the subject line `[CODE OF CONDUCT]`.
 
-Mohon sertakan:
+Please include:
 
-- ringkasan kejadian,
-- tautan ke thread atau PR jika ada,
-- siapa yang terlibat,
-- dan konteks tambahan yang membantu investigasi.
+- a short summary of what happened,
+- links to the relevant thread or PR if available,
+- who was involved,
+- and any additional context that may help the review.
 
-Setiap laporan akan ditinjau secara wajar dan rahasia sejauh memungkinkan.
+Reports will be handled fairly and confidentially to the extent possible.
 
-## Konsekuensi
+## Consequences
 
-Pelanggaran dapat berujung pada:
+Violations may result in:
 
-- peringatan pribadi,
-- moderasi komentar,
-- penutupan akses diskusi,
-- penolakan kontribusi,
-- atau pemblokiran dari ruang kolaborasi proyek.
+- a private warning,
+- moderated comments,
+- loss of access to discussions,
+- rejected contributions,
+- or removal from project collaboration spaces.
 
-Kami ingin repo ini terasa tegas terhadap penyalahgunaan, tetapi tetap terbuka bagi diskusi teknis yang jujur dan berbeda pendapat.
+The goal is to be firm about misuse while still making room for honest technical disagreement and open collaboration.

@@ -1,53 +1,53 @@
 # Local Development
 
-Dokumen ini menjelaskan beberapa cara menjalankan KetikTekno di mesin lokal, mulai dari mode frontend-only sampai full stack dengan Strapi.
+This document explains the main ways to run KetikTekno locally, from frontend-only mode to the full stack with Strapi.
 
-## Mode Pengembangan yang Tersedia
+## Available Development Modes
 
 ### 1. Frontend-only
 
-Gunakan mode ini bila Anda ingin:
+Use this mode if you want to:
 
-- mengerjakan UI,
-- memperbaiki layout atau styling,
-- mengubah route frontend,
-- atau menulis dokumentasi.
+- work on the UI,
+- adjust layout or styling,
+- change frontend routes,
+- or improve documentation.
 
-Frontend tetap bisa berjalan karena ada fallback data lokal di [`lib/data.ts`](../lib/data.ts).
+The frontend can still run because it falls back to the local dataset in [`lib/data.ts`](../lib/data.ts).
 
-### 2. Full stack dengan Strapi
+### 2. Full stack with Strapi
 
-Gunakan mode ini bila Anda ingin:
+Use this mode if you want to:
 
-- mengubah content model,
-- menguji fetch terhadap Strapi,
-- memeriksa populate relation,
-- atau memverifikasi alur publikasi konten nyata.
+- change the content model,
+- test real Strapi fetch behavior,
+- verify relation population,
+- or validate real editorial publishing flows.
 
-## Prasyarat
+## Requirements
 
-- Node.js 20.x atau lebih baru
-- npm 10.x atau lebih baru
-- MySQL hanya bila Anda ingin meniru environment production
+- Node.js 20.x or newer
+- npm 10.x or newer
+- MySQL only if you want to mirror a production-like database setup
 
-## Install Dependensi
+## Install Dependencies
 
-Dari root repo:
+From the repository root:
 
 ```bash
 npm install
 cd cms && npm install
 ```
 
-## Setup Environment Frontend
+## Set Up Frontend Environment Variables
 
-Buat file `.env` di root:
+Create a root `.env` file:
 
 ```bash
 cp .env.example .env
 ```
 
-Nilai minimal yang umum dipakai saat lokal:
+A common local setup:
 
 ```env
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -56,25 +56,25 @@ STRAPI_API_TOKEN=
 CMS_REVALIDATE_SECONDS=300
 ```
 
-## Mode A: Menjalankan Frontend Saja
+## Mode A: Run the Frontend Only
 
 ```bash
 npm run dev
 ```
 
-Apa yang terjadi bila Strapi tidak aktif:
+What happens if Strapi is not running:
 
-- request ke Strapi akan gagal dengan aman,
-- content layer akan fallback ke data lokal,
-- halaman tetap dapat dirender untuk keperluan pengembangan.
+- Strapi requests fail safely,
+- the content layer falls back to local data,
+- and pages still render for development work.
 
-Mode ini sangat cepat untuk onboarding contributor baru.
+This is the fastest onboarding path for new contributors.
 
-## Mode B: Menjalankan Full Stack dengan SQLite Lokal
+## Mode B: Run the Full Stack with Local SQLite
 
-Cara termudah menjalankan Strapi lokal adalah membiarkan konfigurasi database default jatuh ke SQLite. Untuk itu, buat `cms/.env` dengan secret minimum dan tanpa `DATABASE_CLIENT=mysql`.
+The easiest way to run Strapi locally is to let the default database configuration fall back to SQLite. To do that, create `cms/.env` with the required secrets but without `DATABASE_CLIENT=mysql`.
 
-Contoh minimal:
+Minimal example:
 
 ```env
 HOST=0.0.0.0
@@ -87,26 +87,26 @@ JWT_SECRET=dev-jwt-secret
 ENCRYPTION_KEY=dev-encryption-key
 ```
 
-Kemudian jalankan:
+Then run:
 
 ```bash
 cd cms
 npm run develop
 ```
 
-Saat pertama kali membuka `http://localhost:1337/admin`, Strapi akan meminta Anda membuat akun admin.
+When you first open `http://localhost:1337/admin`, Strapi will prompt you to create an admin account.
 
-## Mode C: Menjalankan Full Stack dengan MySQL
+## Mode C: Run the Full Stack with MySQL
 
-Gunakan mode ini bila Anda ingin meniru konfigurasi production dengan lebih dekat.
+Use this mode if you want a setup closer to production.
 
-1. Salin file contoh:
+1. Copy the example file:
 
 ```bash
 cp cms/.env.example cms/.env
 ```
 
-2. Isi nilai database:
+2. Fill in the database values:
 
 ```env
 DATABASE_CLIENT=mysql
@@ -118,14 +118,14 @@ DATABASE_PASSWORD=your_password
 DATABASE_SSL=false
 ```
 
-3. Jalankan Strapi:
+3. Start Strapi:
 
 ```bash
 cd cms
 npm run develop
 ```
 
-## Menyalakan Frontend Bersamaan dengan Strapi
+## Run Frontend and Strapi Together
 
 Terminal 1:
 
@@ -140,23 +140,23 @@ Terminal 2:
 npm run dev
 ```
 
-Frontend membaca `STRAPI_URL` dari `.env` root. Pastikan nilainya sesuai dengan host/port tempat Strapi berjalan.
+The frontend reads `STRAPI_URL` from the root `.env` file, so make sure it matches the host and port where Strapi is running.
 
-## Membuat API Token Strapi
+## Create a Strapi API Token
 
-Frontend mendukung token read-only melalui `STRAPI_API_TOKEN`, tetapi token ini opsional jika endpoint dibuka untuk publik.
+The frontend supports a read-only token through `STRAPI_API_TOKEN`, but the token is optional if your endpoints are public.
 
-Langkah umum:
+General steps:
 
-1. Buka Strapi admin.
-2. Masuk ke `Settings -> API Tokens`.
-3. Buat token baru bertipe read-only.
-4. Beri akses `find` dan `findOne` untuk content type yang dibutuhkan.
-5. Simpan token di `.env` root sebagai `STRAPI_API_TOKEN`.
+1. Open the Strapi admin panel.
+2. Go to `Settings -> API Tokens`.
+3. Create a new token with read-only access.
+4. Grant `find` and `findOne` to the required content types.
+5. Save the token in the root `.env` as `STRAPI_API_TOKEN`.
 
-## Endpoint dan Populate yang Dipakai Frontend
+## Endpoints and Populate Rules Used by the Frontend
 
-Frontend memerlukan relasi dan media tertentu saat mengambil artikel. Query populate yang dipakai saat ini:
+The frontend expects specific relations and media fields when fetching articles. Current populate rules:
 
 ```txt
 populate[featuredImage]=*
@@ -167,29 +167,29 @@ populate[author][populate][1]=socialLinks
 populate[faq]=*
 ```
 
-Detail content model tersedia di [`docs/strapi-content-model.md`](strapi-content-model.md).
+See [`docs/strapi-content-model.md`](strapi-content-model.md) for the full content-model reference.
 
-## Workflow yang Disarankan
+## Recommended Workflow
 
-### Bila Anda mengerjakan frontend
+### If you are working on the frontend
 
-1. Jalankan frontend-only terlebih dahulu.
-2. Gunakan fallback data untuk mempercepat iterasi.
-3. Setelah UI stabil, nyalakan Strapi untuk smoke test integrasi.
+1. Start with frontend-only mode.
+2. Use fallback data to iterate quickly.
+3. Once the UI is stable, start Strapi for a basic integration smoke test.
 
-### Bila Anda mengerjakan CMS
+### If you are working on the CMS
 
-1. Jalankan Strapi lokal.
-2. Verifikasi schema, relation, dan data admin panel.
-3. Nyalakan frontend untuk memastikan normalisasi data tidak rusak.
+1. Run Strapi locally.
+2. Verify schema, relations, and admin data.
+3. Start the frontend to confirm content normalization still works.
 
-### Bila Anda mengubah keduanya
+### If you are changing both
 
-1. Mulai dari schema/content layer.
-2. Verifikasi fetch di frontend.
-3. Perbarui dokumentasi bila field, env, atau workflow berubah.
+1. Start from the schema or content layer.
+2. verify fetch behavior in the frontend.
+3. Update the docs if fields, environment variables, or workflows changed.
 
-## Verifikasi Lokal
+## Local Verification
 
 Frontend:
 
@@ -197,7 +197,7 @@ Frontend:
 npm run lint
 ```
 
-Jika perlu build production:
+If you want to verify a production build:
 
 ```bash
 npm run build
@@ -212,30 +212,30 @@ npm run build
 
 ## Troubleshooting
 
-### Frontend tampil, tetapi konten selalu data lokal
+### The frontend works, but it always shows local fallback content
 
-Periksa:
+Check:
 
-- apakah Strapi benar-benar berjalan,
-- apakah `STRAPI_URL` benar,
-- apakah endpoint mengembalikan `200`,
-- dan apakah token API valid bila endpoint tidak public.
+- whether Strapi is actually running,
+- whether `STRAPI_URL` is correct,
+- whether the endpoint returns `200`,
+- and whether the API token is valid if the endpoint is protected.
 
-### Gambar dari Strapi tidak tampil
+### Images from Strapi are not rendering
 
-Periksa:
+Check:
 
-- host asset Strapi sesuai dengan `STRAPI_URL` atau `NEXT_PUBLIC_STRAPI_URL`,
-- dan pola image remote di [`next.config.ts`](../next.config.ts).
+- whether the Strapi asset host matches `STRAPI_URL` or `NEXT_PUBLIC_STRAPI_URL`,
+- and whether the image remote patterns in [`next.config.ts`](../next.config.ts) allow it.
 
-### Strapi gagal start karena database
+### Strapi fails to start because of the database
 
-Periksa:
+Check:
 
-- apakah Anda sengaja memakai MySQL,
-- apakah `DATABASE_CLIENT=mysql` terisi,
-- atau apakah Anda sebetulnya ingin mode SQLite lokal yang lebih sederhana.
+- whether you intentionally enabled MySQL,
+- whether `DATABASE_CLIENT=mysql` is set,
+- or whether you actually wanted the simpler local SQLite fallback.
 
-### Metadata atau JSON-LD merujuk asset yang hilang
+### Metadata or JSON-LD references a missing asset
 
-Saat ini helper organisasi mengacu pada `/logo.png`. Tambahkan aset itu ke [`public/`](../public/) sebelum pengujian production.
+The organization helper currently references `/logo.png`. Add that asset to [`public/`](../public/) before production deployment.

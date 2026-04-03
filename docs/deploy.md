@@ -1,148 +1,139 @@
-# Panduan Deployment KetikTekno (cPanel / Shared Hosting)
+# KetikTekno Deployment Guide (cPanel / Shared Hosting)
 
-## Prasyarat
+## Requirements
 
-- Node.js ≥ 20.x
-- MySQL database (dibuat via cPanel)
-- Akses FTP atau File Manager cPanel
+- Node.js 20.x or newer
+- A MySQL database created through cPanel
+- FTP access or the cPanel File Manager
 
----
+## 1. Set Up a MySQL Database in cPanel
 
-## 1. Setup Database MySQL di cPanel
-
-1. Login ke **cPanel** → **MySQL Databases**
-2. Buat database baru: `ketiktekno_cms`
-3. Buat user baru: `ketiktekno_user` dengan password kuat
-4. Assign user ke database → **ALL PRIVILEGES**
-5. Catat credentials:
+1. Log in to **cPanel** -> **MySQL Databases**
+2. Create a new database: `ketiktekno_cms`
+3. Create a new user: `ketiktekno_user` with a strong password
+4. Assign the user to the database -> **ALL PRIVILEGES**
+5. Save the credentials:
    - Host: `localhost`
    - Port: `3306`
-   - Database: `ketiktekno_cms` (biasanya prefix: `cpaneluser_ketiktekno_cms`)
-   - Username: `ketiktekno_user` (biasanya prefix: `cpaneluser_ketiktekno_user`)
-   - Password: sesuai yang dibuat
+   - Database: `ketiktekno_cms` (often prefixed, for example `cpaneluser_ketiktekno_cms`)
+   - Username: `ketiktekno_user` (often prefixed, for example `cpaneluser_ketiktekno_user`)
+   - Password: the password you created
 
----
+## 2. Deploy the Strapi CMS
 
-## 2. Deploy Strapi CMS
+### Build Locally First
 
-### Build di Komputer Lokal (WAJIB)
-
-> ⚠️ **JANGAN pernah menjalankan `npm run build` di server 1GB RAM.**
+Do not build on a 1 GB RAM shared server if you can avoid it.
 
 ```bash
-# Di komputer lokal
 cd cms
 
-# Masukkan credentials MySQL lokal atau production di .env
-# Pastikan DATABASE_CLIENT=mysql
+# Fill in your local or production DB credentials in .env
+# Make sure DATABASE_CLIENT=mysql for a MySQL deployment
 
-# Build
 npm run build
 ```
 
-### Upload ke Server
+### Upload to the Server
 
-Upload file berikut via FTP/File Manager ke folder `cms/` di hosting:
+Upload the following to your hosting environment, for example under `cms/`:
 
-```
+```text
 cms/
-├── config/
-├── dist/            ← hasil build
-├── node_modules/    ← upload juga (atau `npm install --production` di server)
-├── public/
-├── src/
-├── .env             ← isi credentials MySQL cPanel
-├── package.json
-├── tsconfig.json
+|-- config/
+|-- dist/            # build output
+|-- node_modules/    # or install production dependencies on the server
+|-- public/
+|-- src/
+|-- .env             # production MySQL credentials
+|-- package.json
+`-- tsconfig.json
 ```
 
-### Jalankan di Server
+### Start on the Server
 
-Gunakan **Node.js Selector** di cPanel:
+If your host provides **Node.js Selector** or an equivalent panel:
 
-1. cPanel → **Setup Node.js App**
-2. Node.js version: `20.x`
-3. Application root: `/path/to/cms`
-4. Application startup file: `node_modules/@strapi/strapi/bin/strapi.js`
-5. Environment: `production`
-6. Klik **Create** dan aktifkan
-7. Tambahkan env: `NODE_ENV=production`
+1. Open **Setup Node.js App**
+2. Choose Node.js `20.x`
+3. Set the application root to `/path/to/cms`
+4. Use `node_modules/@strapi/strapi/bin/strapi.js` as the startup file
+5. Set the environment to `production`
+6. Create and enable the application
+7. Add `NODE_ENV=production`
 
-Atau jika ada akses SSH:
+If SSH access is available:
+
 ```bash
 cd cms
 NODE_ENV=production npm run start
 ```
 
----
+## 3. Deploy the Next.js Frontend
 
-## 3. Deploy Next.js Frontend
-
-### Build di Komputer Lokal
+### Build Locally
 
 ```bash
-# Di komputer lokal
 cd /path/to/KetikTekno
 
-# Pastikan .env berisi STRAPI_URL yang benar
-# Untuk production: STRAPI_URL=https://cms.ketiktekno.com (atau sesuaikan)
+# Make sure .env points to the correct production Strapi URL
+# Example: STRAPI_URL=https://cms.ketiktekno.com
 
 npm run build
 ```
 
-### Upload ke Server
+### Upload to the Server
 
-Upload file berikut:
+Upload the following:
 
-```
+```text
 KetikTekno/
-├── .next/           ← hasil build
-├── public/
-├── node_modules/
-├── package.json
-├── next.config.ts
+|-- .next/           # production build
+|-- public/
+|-- node_modules/
+|-- package.json
+`-- next.config.ts
 ```
 
-### Jalankan di Server
+### Start on the Server
 
-Gunakan **Node.js Selector** di cPanel:
+With a Node.js hosting panel:
 
-1. Application startup file: `node_modules/next/dist/bin/next`
-2. Tambahkan argument: `start`
-3. Port: sesuaikan dengan yang tersedia
+1. Use `node_modules/next/dist/bin/next` as the startup file
+2. Pass `start` as the argument
+3. Configure an available port according to your hosting provider
 
----
+## 4. Create a Strapi API Token
 
-## 4. Buat API Token Strapi
-
-1. Buka Strapi Admin: `http://your-domain:1337/admin`
-2. Settings → API Tokens → Create new API token
-3. Name: `nextjs-frontend`
-4. Token type: **Read-only** (Custom jika butuh filter)
-5. Permissions: centang **find** dan **findOne** untuk:
+1. Open the Strapi admin panel
+2. Go to `Settings -> API Tokens -> Create new API token`
+3. Name it something like `nextjs-frontend`
+4. Choose **Read-only** or a custom read scope
+5. Grant `find` and `findOne` to:
    - Article
    - Author
    - Category
-6. Copy token → masukkan ke `.env` Next.js: `STRAPI_API_TOKEN=<token>`
+6. Copy the token and add it to the frontend `.env` as:
 
----
+```env
+STRAPI_API_TOKEN=<token>
+```
 
-## 5. Cloudflare (Disarankan)
+## 5. Cloudflare Recommendation
 
-1. Daftarkan domain di **Cloudflare** (gratis)
-2. Aktifkan **Caching** untuk halaman statis
-3. Aktifkan **SSL** mode Full
-4. Aktifkan **Auto Minify** (JS, CSS, HTML)
-5. Set **Page Rules** untuk cache homepage 1 jam
+If you use Cloudflare in front of the site, consider:
 
----
+1. Adding the domain to Cloudflare
+2. Enabling SSL with **Full** mode
+3. Enabling minification for HTML, CSS, and JS
+4. Configuring sensible caching for static pages and assets
 
 ## Troubleshooting
 
-| Masalah | Solusi |
-|---------|--------|
-| Strapi error "SQLITE_ERROR" | Pastikan `DATABASE_CLIENT=mysql` di `.env` |
-| "ER_ACCESS_DENIED_ERROR" | Cek username/password MySQL di cPanel |
-| Next.js "ECONNREFUSED" | Pastikan Strapi sudah berjalan dan `STRAPI_URL` benar |
-| Build gagal "ENOMEM" | Build di komputer lokal, bukan di server |
-| "Killed" saat npm install | Buat swap file: `fallocate -l 2G /swapfile` |
+| Problem | Fix |
+| --- | --- |
+| Strapi throws `SQLITE_ERROR` | Make sure `DATABASE_CLIENT=mysql` is set in `.env` |
+| `ER_ACCESS_DENIED_ERROR` | Recheck your MySQL username and password |
+| Next.js shows `ECONNREFUSED` | Make sure Strapi is running and `STRAPI_URL` is correct |
+| Build fails with `ENOMEM` | Build locally instead of on the shared server |
+| `npm install` gets killed | Ask your host about memory limits or swap options |
